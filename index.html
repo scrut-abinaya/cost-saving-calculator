@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance Cost Reduction Calculator | Scrut</title>
+  <meta name="description" content="Estimate how much compliance effort and spend Scrut can reduce across teams, frameworks, consultants, and audit remediation. Interactive ROI calculator for enterprise compliance." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="hero">
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        ROI Calculator
+      </div>
+      <h1 class="hero__title">
+        Compliance <span class="hero__title-accent">Cost Reduction</span> Calculator
+      </h1>
+      <p class="hero__subtitle">
+        Estimate how much compliance effort and spend Scrut can reduce across teams, frameworks, consultants, and audit remediation.
+      </p>
+      <div class="hero__cta">
+        Select your profile to see projected annual savings
+        <span class="hero__cta-arrow">↓</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== INPUT PANEL ===== -->
+    <section class="input-panel" id="input-panel">
+      <div class="input-panel__grid">
+
+        <!-- Org Size -->
+        <div class="input-group">
+          <label class="input-group__label" id="org-size-label">Organization Size</label>
+          <div class="segmented-control" role="radiogroup" aria-labelledby="org-size-label">
+            <button class="segmented-control__btn active" data-org-size="0-100" role="radio" aria-checked="true" id="org-btn-small">0–100</button>
+            <button class="segmented-control__btn" data-org-size="100-500" role="radio" aria-checked="false" id="org-btn-medium">100–500</button>
+            <button class="segmented-control__btn" data-org-size="500+" role="radio" aria-checked="false" id="org-btn-large">500+</button>
+          </div>
+        </div>
+
+        <!-- Framework Scope -->
+        <div class="input-group">
+          <label class="input-group__label" id="framework-label">Framework Scope</label>
+          <div class="segmented-control" role="radiogroup" aria-labelledby="framework-label">
+            <button class="segmented-control__btn active" data-framework="1 framework" role="radio" aria-checked="true" id="fw-btn-1">1 framework</button>
+            <button class="segmented-control__btn" data-framework="2-3 frameworks" role="radio" aria-checked="false" id="fw-btn-2">2–3</button>
+            <button class="segmented-control__btn" data-framework="4+ frameworks" role="radio" aria-checked="false" id="fw-btn-3">4+</button>
+          </div>
+        </div>
+
+        <!-- Subscription -->
+        <div class="input-group">
+          <label class="input-group__label" for="subscription-input">Scrut Annual Subscription</label>
+          <div class="currency-input-wrapper">
+            <span class="currency-input-wrapper__prefix">$</span>
+            <input
+              type="text"
+              id="subscription-input"
+              class="currency-input"
+              value="15,000"
+              inputmode="numeric"
+              aria-label="Scrut annual subscription cost in USD"
+            />
+          </div>
+        </div>
+
+        <!-- Reset -->
+        <button class="btn-reset" id="btn-reset" aria-label="Reset subscription to default">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Reset
+        </button>
+
+      </div>
+
+      <div class="input-panel__helper">
+        <strong>Why does framework count matter?</strong> Framework count scales baseline effort because audits are often staggered through the year, increasing GRC, security, engineering, and consultant workload.
+      </div>
+    </section>
+
+    <!-- ===== KPI CARDS ===== -->
+    <section class="section" id="kpi-section" aria-label="Key metrics">
+      <div class="section__header">
+        <div class="section__icon section__icon--blue">📊</div>
+        <h2 class="section__title">Projected Annual Savings</h2>
+      </div>
+      <div class="kpi-grid">
+
+        <!-- Net Savings (Primary) -->
+        <div class="kpi-card kpi-card--primary animate-in" id="card-net-savings">
+          <div class="kpi-card__label">Net Savings</div>
+          <div class="kpi-card__value" id="kpi-net-savings">—</div>
+          <div class="kpi-card__subtext">
+            <span class="kpi-card__badge kpi-card__badge--success" id="kpi-net-pct">—</span>
+          </div>
+        </div>
+
+        <!-- Gross Savings -->
+        <div class="kpi-card animate-in" id="card-gross-savings">
+          <div class="kpi-card__label">Gross Savings</div>
+          <div class="kpi-card__value" id="kpi-gross-savings">—</div>
+          <div class="kpi-card__subtext">
+            <span class="kpi-card__badge kpi-card__badge--success" id="kpi-gross-pct">—</span>
+          </div>
+        </div>
+
+        <!-- Before Scrut -->
+        <div class="kpi-card animate-in" id="card-before">
+          <div class="kpi-card__label">Before Scrut</div>
+          <div class="kpi-card__value" id="kpi-before">—</div>
+          <div class="kpi-card__subtext">Current annual compliance cost</div>
+        </div>
+
+        <!-- After Scrut -->
+        <div class="kpi-card animate-in" id="card-after">
+          <div class="kpi-card__label">After Scrut</div>
+          <div class="kpi-card__value" id="kpi-after">—</div>
+          <div class="kpi-card__subtext">Includes subscription</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== ROI BANNER ===== -->
+    <section class="section" id="roi-section" aria-label="Return on investment">
+      <div class="roi-banner">
+        <div class="roi-banner__text">
+          <div class="roi-banner__label">Return on Investment</div>
+          <div class="roi-banner__value">
+            Every <strong>$1</strong> spent on Scrut returns
+            <span class="roi-banner__highlight" id="roi-multiple">—</span>
+            in estimated annual savings
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COST BREAKDOWN CHART ===== -->
+    <section class="section" id="chart-section" aria-label="Cost breakdown chart">
+      <div class="section__header">
+        <div class="section__icon section__icon--blue">📉</div>
+        <h2 class="section__title">Cost Breakdown — Before vs. After</h2>
+      </div>
+      <div class="chart-card">
+        <div class="chart-container">
+          <canvas id="cost-chart" aria-label="Grouped bar chart comparing compliance costs before and after Scrut"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="chart-legend__item">
+            <span class="chart-legend__dot chart-legend__dot--before"></span>
+            Before Scrut
+          </div>
+          <div class="chart-legend__item">
+            <span class="chart-legend__dot chart-legend__dot--after"></span>
+            After Scrut
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EFFORT MODEL TABLE ===== -->
+    <section class="section" id="effort-section" aria-label="Effort model explainer">
+      <div class="section__header">
+        <div class="section__icon section__icon--green">⚙️</div>
+        <h2 class="section__title">Effort Model Explainer</h2>
+      </div>
+      <div class="effort-card">
+        <table class="effort-table" aria-label="Effort factors, baseline hours, and reduction rates by team">
+          <thead>
+            <tr>
+              <th>Team</th>
+              <th>Effort Factor</th>
+              <th>Before Effort / Spend</th>
+              <th>Reduction Rate</th>
+            </tr>
+          </thead>
+          <tbody id="effort-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div class="effort-note">
+          <strong>Note:</strong> Audit remediation is modeled as additive security work and uses a separate reduction rate.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <p class="footer__disclaimer">
+      This calculator provides directional estimates based on benchmark assumptions and Scrut survey inputs. Actual savings vary based on audit timing, framework overlap, control maturity, team structure, consultant dependency, and subscription terms.
+    </p>
+    <p class="footer__brand">SCRUT AUTOMATION</p>
+  </footer>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <!-- App Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
